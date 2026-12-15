@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>REIGN SHADOW GIANT - MANAJEMEN DANA TIM</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="gojo.png">
+<link rel="shortcut icon" href="gojo.png">
+<link rel="apple-touch-icon" href="gojo.png">
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
@@ -121,13 +126,11 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
     </div>
     <small style="color:#aaa;letter-spacing:1px">KEAMANAN</small>
     <div class="menuRow glass" onclick="pindah('privasi')" style="margin-top:10px"><span style="font-size:22px">🛡️</span><div style="flex:1"><b>Privasi & Akses Tim</b><small>Kelola izin anggota tim</small></div><span>›</span></div>
-    <div class="menuRow" onclick="logout()" style="background:linear-gradient(160deg,rgba(255,82,82,.25),rgba(255,255,255,.06));border:1px solid rgba(255,82,82,.45)"><span style="font-size:22px">🔒</span><div style="flex:1"><b style="color:#ff8a80">Keluar</b><small>Keluar dari website</small></div><span>›</span></div>
+    <div class="menuRow" onclick="logout()" style="background:linear-gradient(160deg,rgba(255,82,82,.25),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.45)"><span style="font-size:22px">🔒</span><div style="flex:1"><b style="color:#ff8a80">Keluar</b><small>Keluar dari website</small></div><span>›</span></div>
   </div>
   <div id="page-notif" class="page">
     <h3>Notifikasi Dana Masuk</h3>
     <small style="color:#aaa">Ini dana masuk terbaru yang udah ditambahin admin. Member bisa liat nama, tanggal, nominal di sini.</small>
-    <button onclick="aktifkanNotif()" style="margin:12px 0">🔔 Aktifkan Notifikasi di HP Ini</button>
-    <small id="statusNotif" style="color:#aaa;display:block;margin-bottom:12px">Status: belum aktif</small>
     <div id="listNotif" style="margin-top:12px"></div>
     <button onclick="pindah('pengaturan')">Kembali</button>
   </div>
@@ -182,7 +185,6 @@ let keluar=JSON.parse(localStorage.getItem('rsgK7')||'[]');
 let turnamen=JSON.parse(localStorage.getItem('rsgT7')||'[]');
 let anggota=JSON.parse(localStorage.getItem('rsgA7')||'[]');
 let logs=JSON.parse(localStorage.getItem('rsgLog')||'[]');
-let lastMasukCount = masuk.length;
 function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
 function saveLog(txt){logs.unshift({txt,tgl:new Date().toLocaleString('id-ID')});logs=logs.slice(0,50);localStorage.setItem('rsgLog',JSON.stringify(logs));}
 function save(){localStorage.setItem('rsgM7',JSON.stringify(masuk));localStorage.setItem('rsgK7',JSON.stringify(keluar));localStorage.setItem('rsgT7',JSON.stringify(turnamen));localStorage.setItem('rsgA7',JSON.stringify(anggota));render();cloudSave();}
@@ -221,8 +223,6 @@ function render(){
   let riwayat=[...logs.map(l=>`${l.txt} • ${l.tgl}`),...masuk.map(x=>`Dana Masuk: ${x.nama} ${rp(x.nominal)}`),...keluar.map(x=>`Dana Keluar: ${x.ket} ${rp(x.nominal)}`),...turnamen.map(x=>`Turnamen: ${x.nama} ${rp(x.nominal)}`)];
   document.getElementById('listRiwayat').innerHTML=riwayat.length?riwayat.map(r=>`<div class="item glass"><div style="flex:1"><b>${r}</b></div></div>`).join(''):'<small style="color:#aaa">Belum ada aktivitas.</small>';
   document.getElementById('formAdmin').classList.toggle('hidden',!isOwner);
-  let st=document.getElementById('statusNotif');
-  if(st) st.innerText = Notification.permission==='granted' ? 'Status: AKTIF ✅ HP ini bakal dapet notif dana masuk' : 'Status: belum aktif';
 }
 function toggleMenu(){
   let d=document.getElementById('drawer');
@@ -297,7 +297,6 @@ render();
 </script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 <script>
 const firebaseConfig = {
   apiKey: "AIzaSyB0gm81jwRZRI1nzfjBUP7GOuhHDUMBWiA",
@@ -309,29 +308,6 @@ const firebaseConfig = {
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
-const messaging = firebase.messaging();
-const swCode = `importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js');
-importScripts('https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js');
-firebase.initializeApp({apiKey:"AIzaSyB0gm81jwRZRI1nzfjBUP7GOuhHDUMBWiA",authDomain:"manajemen-dana-rsg.firebaseapp.com",projectId:"manajemen-dana-rsg",storageBucket:"manajemen-dana-rsg.firebasestorage.app",messagingSenderId:"135167129641",appId:"1:135167129641:web:a4224e729e6ef59ae78438"});
-const messaging=firebase.messaging();
-messaging.onBackgroundMessage(function(p){self.registration.showNotification(p.notification.title||'REIGN SHADOW GIANT',{body:p.notification.body||'Ada dana masuk baru!',icon:'gojo.png'});});`;
-async function aktifkanNotif(){
-  try{
-    if(!('serviceWorker' in navigator)){alert('HP ini gak support notifikasi web. Pake Chrome ya.');return;}
-    const perm = await Notification.requestPermission();
-    if(perm!=='granted'){alert('Notifikasi ditolak. Tap Izinkan dulu ya.');return;}
-    const blob = new Blob([swCode],{type:'text/javascript'});
-    const swUrl = URL.createObjectURL(blob);
-    let reg;
-    try{ reg = await navigator.serviceWorker.register(swUrl); }catch(e){ reg = await navigator.serviceWorker.register('firebase-messaging-sw.js'); }
-    const token = await messaging.getToken({vapidKey:'BEMzZVfVth-WlOSF2XFs_tYvCrhHhXq3Htf7VoO0ENzqtU5iDRaRDUodO4gNn3c9JP1ioTtb8rTU_L08FcDm5Io', serviceWorkerRegistration: reg});
-    console.log('Token:',token);
-    if(token){ await db.collection('tokens').doc(token).set({token:token,waktu:new Date().toISOString()}); alert('Notifikasi aktif! HP ini bakal dapet notif dana masuk.'); render(); }
-  }catch(e){console.log(e);alert('Gagal: '+e.message);}
-}
-messaging.onMessage(function(p){
-  if(Notification.permission==='granted'){ new Notification(p.notification.title||'REIGN SHADOW GIANT',{body:p.notification.body||'Ada dana masuk baru!',icon:'gojo.png'}); }
-});
 function cloudSave(){
   db.collection('kas').doc('main').set({
     masuk: masuk, keluar: keluar, turnamen: turnamen, anggota: anggota, logs: logs,
@@ -341,7 +317,6 @@ function cloudSave(){
 db.collection('kas').doc('main').onSnapshot(doc=>{
   if(doc.exists){
     const d = doc.data();
-    let oldCount = masuk.length;
     if(d.masuk) masuk = d.masuk;
     if(d.keluar) keluar = d.keluar;
     if(d.turnamen) turnamen = d.turnamen;
@@ -353,12 +328,11 @@ db.collection('kas').doc('main').onSnapshot(doc=>{
     localStorage.setItem('rsgA7',JSON.stringify(anggota));
     localStorage.setItem('rsgLog',JSON.stringify(logs));
     render();
-    if(masuk.length>oldCount && Notification.permission==='granted' && !isOwner){
-      let baru = masuk[masuk.length-1];
-      new Notification('💰 Dana Masuk Baru!',{body:`${baru.nama} - ${rp(baru.nominal)}`,icon:'gojo.png'});
-    }
   }
 });
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('firebase-messaging-sw.js').catch(e=>console.log('sw',e));
+}
 </script>
 </body>
-</html>
+  </html>
