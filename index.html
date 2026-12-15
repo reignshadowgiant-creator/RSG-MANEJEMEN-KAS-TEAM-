@@ -23,7 +23,7 @@ body{margin:0;color:#fff;background:radial-gradient(ellipse at 20% 0%,#2a1a5e 0%
 .item{display:flex;gap:12px;align-items:center;border-radius:20px;padding:14px;margin-bottom:10px;animation:itemIn .3s ease both}
 @keyframes itemIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 .avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.3)}
-.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:rgba(28,28,44,.55);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3);border-radius:30px;display:flex;justify-content:space-around;padding:8px;z-index:10}
+.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:rgba(28,28,44,.55);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border-radius:30px;display:flex;justify-content:space-around;padding:8px;z-index:10}
 .nav div{text-align:center;font-size:12px;color:#aaa;cursor:pointer;padding:10px 14px;border-radius:22px;transition:all .25s}
 .nav div.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.08));box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45);transform:translateY(-2px)}
 input,button{width:100%;padding:12px 14px;border-radius:16px;border:none;margin:6px 0;font-size:14px}
@@ -37,7 +37,7 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
 .menuRow small{color:#aaa;display:block}
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
 .modal.show{display:flex}
-.modal-box{background:linear-gradient(160deg,rgba(40,44,70,.92),rgba(14,21,38,.95));backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(0,229,255,.4);border-radius:28px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);animation:pop .3s cubic-bezier(.22,1,.36,1) both}
+.modal-box{background:linear-gradient(160deg,rgba(40,44,70,.92),rgba(14,21,38,.95));backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(255,255,255,.18);border-radius:28px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);animation:pop .3s cubic-bezier(.22,1,.36,1) both}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
 #gate{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,#2a1a5e 0%,transparent 55%),#0b0b12;display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
 </style>
@@ -184,10 +184,10 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
 </div>
 
 <script>
-if(!localStorage.getItem('rsgV8done')){
+if(!localStorage.getItem('rsgV9done')){
   localStorage.removeItem('rsgM7');localStorage.removeItem('rsgK7');localStorage.removeItem('rsgT7');localStorage.removeItem('rsgA7');
   localStorage.removeItem('rsgSession');localStorage.removeItem('rsgLog');
-  localStorage.setItem('rsgV8done','1');
+  localStorage.setItem('rsgV9done','1');
 }
 let session=JSON.parse(localStorage.getItem('rsgSession')||'null');
 let isOwner=session && session.role==='admin';
@@ -198,7 +198,7 @@ let anggota=JSON.parse(localStorage.getItem('rsgA7')||'[]');
 let logs=JSON.parse(localStorage.getItem('rsgLog')||'[]');
 function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
 function saveLog(txt){logs.unshift({txt,tgl:new Date().toLocaleString('id-ID')});logs=logs.slice(0,50);localStorage.setItem('rsgLog',JSON.stringify(logs));}
-function save(){localStorage.setItem('rsgM7',JSON.stringify(masuk));localStorage.setItem('rsgK7',JSON.stringify(keluar));localStorage.setItem('rsgT7',JSON.stringify(turnamen));localStorage.setItem('rsgA7',JSON.stringify(anggota));render();}
+function save(){localStorage.setItem('rsgM7',JSON.stringify(masuk));localStorage.setItem('rsgK7',JSON.stringify(keluar));localStorage.setItem('rsgT7',JSON.stringify(turnamen));localStorage.setItem('rsgA7',JSON.stringify(anggota));render();cloudSave();}
 function cekGate(){
   let pin=document.getElementById('gatePin').value.trim();
   let nama=document.getElementById('gateNama').value.trim()||'Member';
@@ -227,7 +227,7 @@ function render(){
   document.getElementById('listMasuk').innerHTML=masuk.map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4db6ac,#00897b)">${(x.nama||'?')[0].toUpperCase()}</div><div style="flex:1"><b>Patungan • ${x.nama}</b><br><small style="color:#aaa">${x.tgl}</small></div><b style="color:#00e676">+${rp(x.nominal)}</b></div>`).join('')||'<small>Belum ada dana masuk</small>';
   document.getElementById('listKeluar').innerHTML=keluar.map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#ffab91,#e64a19)">↘</div><div style="flex:1"><b>${x.ket}</b><br><small style="color:#aaa">${x.tgl}</small></div><b style="color:#ff5252">-${rp(x.nominal)}</b></div>`).join('')||'<small>Belum ada dana keluar</small>';
   document.getElementById('listTurnamen').innerHTML=turnamen.map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#b39ddb,#7e57c2)">🏆</div><div style="flex:1"><b>${x.nama}</b><br><small style="color:#aaa">${x.tgl}</small></div><b>-${rp(x.nominal)}</b></div>`).join('')||'<small>Belum ada turnamen</small>';
-  document.getElementById('listAnggota').innerHTML=anggota.length?anggota.map(a=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4db6ac,#00897b)">${a.nama[0]}</div><div style="flex:1"><b>${a.nama}</b><br><small style="color:#aaa">${a.gmail||''}</small></div></div>`).join(''):'<small style="color:#aaa">Belum ada anggota.</small>';
+  document.getElementById('listAnggota').innerHTML=anggota.length?anggota.map((a,i)=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4db6ac,#00897b)">${a.nama[0]}</div><div style="flex:1"><b>${a.nama}</b><br><small style="color:#aaa">${a.gmail||''}</small></div>${isOwner?`<button onclick="hapusAnggota(${i})" style="width:auto;background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;padding:8px 12px;font-size:12px">Hapus</button>`:''}</div>`).join(''):'<small style="color:#aaa">Belum ada anggota.</small>';
   document.getElementById('listNotif').innerHTML=masuk.length?[...masuk].reverse().map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4dffb0,#00c853);color:#000">💰</div><div style="flex:1"><b>Dana Masuk • ${x.nama}</b><br><small style="color:#aaa">${x.tgl} • ${rp(x.nominal)}</small></div><b style="color:#00e676">+${rp(x.nominal)}</b></div>`).join(''):'<small style="color:#aaa">Belum ada notifikasi dana masuk. Admin belum nambahin dana.</small>';
   let badge=document.getElementById('notifBadge');
   if(masuk.length){badge.style.display='inline-block';badge.innerText=masuk.length;}else badge.style.display='none';
@@ -254,7 +254,7 @@ function eksporCSV(){
   masuk.forEach(x=>csv+=`Masuk,${x.nama},${x.nominal},${x.tgl}\n`);
   keluar.forEach(x=>csv+=`Keluar,${x.ket},${x.nominal},${x.tgl}\n`);
   turnamen.forEach(x=>csv+=`Turnamen,${x.nama},${x.nominal},${x.tgl}\n`);
-  let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,[STRIPPED]'+encodeURIComponent(csv);a.download='kas-rsg.csv';a.click();
+  let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='kas-rsg.csv';a.click();
 }
 function showTab(idx){
   document.getElementById('slider').style.transform=`translateX(${idx*100}%)`;
@@ -269,6 +269,15 @@ function tambahAnggota(){
   anggota.push({nama:n,gmail:document.getElementById('gmailAnggota').value});
   document.getElementById('namaAnggota').value='';document.getElementById('gmailAnggota').value='';
   saveLog('Tambah anggota '+n);save();
+}
+function hapusAnggota(i){
+  if(!isOwner)return;
+  let a=anggota[i];
+  if(!confirm('Hapus '+a.nama+' dari tim?'))return;
+  anggota.splice(i,1);
+  saveLog('Admin hapus member '+a.nama);
+  save();
+  alert(a.nama+' berhasil dihapus');
 }
 function tambahMasuk(){
   if(!isOwner)return;
@@ -296,5 +305,42 @@ function tambahTurnamen(){
 }
 render();
 </script>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig = {
+  apiKey: "ISI_APIKEY_LO",
+  authDomain: "rsg-manejemen-kas-team.firebaseapp.com",
+  projectId: "rsg-manejemen-kas-team",
+  storageBucket: "rsg-manejemen-kas-team.firebasestorage.app",
+  messagingSenderId: "ISI_SENDER_ID_LO",
+  appId: "ISI_APP_ID_LO"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+function cloudSave(){
+  db.collection('kas').doc('main').set({
+    masuk: masuk, keluar: keluar, turnamen: turnamen, anggota: anggota, logs: logs,
+    updated: new Date().toISOString()
+  }).catch(e=>console.log('cloud error',e));
+}
+db.collection('kas').doc('main').onSnapshot(doc=>{
+  if(doc.exists){
+    const d = doc.data();
+    if(d.masuk) masuk = d.masuk;
+    if(d.keluar) keluar = d.keluar;
+    if(d.turnamen) turnamen = d.turnamen;
+    if(d.anggota) anggota = d.anggota;
+    if(d.logs) logs = d.logs;
+    localStorage.setItem('rsgM7',JSON.stringify(masuk));
+    localStorage.setItem('rsgK7',JSON.stringify(keluar));
+    localStorage.setItem('rsgT7',JSON.stringify(turnamen));
+    localStorage.setItem('rsgA7',JSON.stringify(anggota));
+    localStorage.setItem('rsgLog',JSON.stringify(logs));
+    render();
+  }
+});
+</script>
 </body>
-</html>
+      </html>
