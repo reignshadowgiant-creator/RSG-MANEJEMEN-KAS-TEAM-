@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REIGN SHADOW GIANT - MANAJEMEN DANA TIM</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;font-family:'Inter',system-ui,sans-serif}
+body{margin:0;color:#fff;background:radial-gradient(ellipse at 20% 0%,#2a1a5e 0%,transparent 55%),radial-gradient(ellipse at 90% 20%,#003a4a 0%,transparent 50%),radial-gradient(ellipse at 50% 100%,#0a2e22 0%,transparent 60%),#0b0b12}
+.app{width:100%;max-width:430px;min-height:100vh;padding:16px 16px 110px;margin:0 auto}
+.page{display:none}.page.active{display:block;animation:pageIn .35s ease both}
+@keyframes pageIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.glass{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28)}
+.card{border-radius:24px;padding:20px;margin-bottom:14px;cursor:pointer;transition:transform .15s}.card:active{transform:scale(.97)}
+.kas{background:linear-gradient(160deg,rgba(0,230,160,.22),rgba(255,255,255,.06));border:1px solid rgba(0,230,160,.45);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);box-shadow:0 8px 32px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.3)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.kecil{border-radius:20px;padding:14px;cursor:pointer;transition:transform .15s}.kecil:active{transform:scale(.95)}
+.tab{display:flex;border-radius:20px;position:relative;margin:14px 0 12px;overflow:hidden}
+.tab .slider{position:absolute;top:4px;left:4px;width:calc(33.333% - 8px);height:calc(100% - 8px);background:linear-gradient(180deg,rgba(0,229,255,.9),rgba(0,176,216,.9));border-radius:16px;box-shadow:0 4px 16px rgba(0,176,216,.5),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .35s cubic-bezier(.22,1,.36,1);z-index:0}
+.tab div.tabbtn{flex:1;text-align:center;padding:14px;font-weight:700;color:#aaa;cursor:pointer;position:relative;z-index:1;transition:color .3s;font-size:13px}
+.tab div.tabbtn.on{color:#fff}
+.item{display:flex;gap:12px;align-items:center;border-radius:20px;padding:14px;margin-bottom:10px;animation:itemIn .3s ease both}
+@keyframes itemIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.avatar{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 4px 12px rgba(0,0,0,.3)}
+.nav{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:92%;max-width:400px;background:rgba(28,28,44,.55);backdrop-filter:blur(24px) saturate(190%);-webkit-backdrop-filter:blur(24px) saturate(190%);border:1px solid rgba(255,255,255,.2);box-shadow:0 12px 40px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.3);border-radius:30px;display:flex;justify-content:space-around;padding:8px;z-index:10}
+.nav div{text-align:center;font-size:12px;color:#aaa;cursor:pointer;padding:10px 14px;border-radius:22px;transition:all .25s}
+.nav div.on{color:#fff;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,.08));box-shadow:0 4px 16px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45);transform:translateY(-2px)}
+input,button{width:100%;padding:12px 14px;border-radius:16px;border:none;margin:6px 0;font-size:14px}
+input{background:rgba(255,255,255,.09);backdrop-filter:blur(12px);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+input:focus{outline:2px solid rgba(0,229,255,.6);background:rgba(255,255,255,.13)}
+button{background:linear-gradient(180deg,#4dffb0,#00c853);color:#000;font-weight:700;box-shadow:0 6px 20px rgba(0,200,83,.4),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s}
+button:active{transform:scale(.97)}
+button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-shadow:0 6px 20px rgba(229,57,53,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+.hidden{display:none!important}
+.menuRow{display:flex;align-items:center;gap:12px;border-radius:20px;padding:14px;margin-bottom:10px;cursor:pointer}
+.menuRow small{color:#aaa;display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;z-index:99;padding:20px}
+.modal.show{display:flex}
+.modal-box{background:linear-gradient(160deg,rgba(40,44,70,.92),rgba(14,21,38,.95));backdrop-filter:blur(24px) saturate(180%);border:1px solid rgba(0,229,255,.4);border-radius:28px;padding:22px;width:100%;max-width:360px;box-shadow:0 20px 60px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.25);animation:pop .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+#gate{position:fixed;inset:0;background:radial-gradient(ellipse at 20% 0%,#2a1a5e 0%,transparent 55%),#0b0b12;display:flex;align-items:center;justify-content:center;z-index:200;padding:20px}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="modal-box" style="text-align:center">
+    <img src="gojo.png" style="width:100%;height:auto;display:block;border-radius:16px;margin-bottom:10px">
+    <b style="font-family:'Orbitron',sans-serif;letter-spacing:1px">REIGN SHADOW GIANT</b>
+    <div style="color:#00e5ff;font-size:11px;letter-spacing:3px;margin-top:4px">MANAJEMEN DANA TIM</div>
+    <p style="color:#aaa;font-size:13px;margin:14px 0">Masukin PIN buat buka website.</p>
+    <input id="gateNama" placeholder="Nama lo" style="border-radius:16px;text-align:center">
+    <input id="gatePin" type="password" placeholder="PIN" style="border-radius:16px;text-align:center;font-size:18px;letter-spacing:4px">
+    <button onclick="cekGate()" style="background:linear-gradient(180deg,#4dd0e1,#00acc1);color:#fff;border-radius:16px;box-shadow:0 6px 20px rgba(0,172,193,.4)">Masuk →</button>
+    <small style="color:#888;display:block;margin-top:10px">Login sebagai member untuk mengecek kas tim.</small>
+  </div>
+</div>
+
+<div id="drawer" style="display:none;position:fixed;top:0;right:0;width:260px;height:100%;background:rgba(28,28,44,.75);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-left:1px solid rgba(255,255,255,.18);z-index:100;padding:20px;box-shadow:-10px 0 40px rgba(0,0,0,.5)">
+  <b style="font-family:'Orbitron',sans-serif;font-size:16px;letter-spacing:1px">REIGN SHADOW GIANT</b>
+  <div id="drawerUser" style="color:#00e5ff;font-size:13px;margin-top:6px"></div>
+  <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px">
+    <div onclick="pindah('dashboard');toggleMenu()" style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)">🏠 Dashboard</div>
+    <div onclick="pindah('anggota');toggleMenu()" style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)">👥 Anggota</div>
+    <div onclick="pindah('payment');toggleMenu()" style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)">💳 Payment</div>
+    <div onclick="pindah('pengaturan');toggleMenu()" style="padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)">⚙️ Pengaturan</div>
+  </div>
+  <button onclick="logout()" style="margin-top:20px;background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff">Keluar</button>
+  <button onclick="toggleMenu()" style="margin-top:8px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)">Tutup</button>
+</div>
+
+<div class="app">
+  <div style="position:relative;border-radius:26px;overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,rgba(42,26,94,.85),rgba(14,21,38,.9));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)">
+    <div style="position:absolute;top:10px;right:14px;font-size:28px;cursor:pointer;z-index:2" onclick="toggleMenu()">☰</div>
+    <img src="gojo.png" style="width:100%;height:auto;display:block">
+    <div style="text-align:center;padding:8px 16px 14px">
+      <div style="font-family:'Orbitron',sans-serif;font-weight:800;font-size:20px;letter-spacing:2px">REIGN SHADOW GIANT</div>
+      <div style="font-family:'Inter',sans-serif;font-size:12px;letter-spacing:3px;color:#00e5ff;margin-top:4px">MANAJEMEN DANA TIM</div>
+      <div id="userInfo" style="font-size:12px;color:#aaa;margin-top:6px"></div>
+    </div>
+  </div>
+
+  <div id="page-dashboard" class="page active">
+    <div class="card kas" onclick="showTab(0)"><small>💰 Total Kas Tim</small><b style="font-size:34px;display:block;margin:8px 0" id="tKas">Rp 0</b><span style="background:linear-gradient(180deg,#4dffb0,#00c853);color:#000;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700" id="tBulan">+ Rp 0 bulan ini</span></div>
+    <div class="row2">
+      <div class="kecil glass" onclick="showTab(1)">📉<br><small style="color:#aaa">Total Pengeluaran</small><br><b id="tKel">Rp 0</b></div>
+      <div class="kecil glass" onclick="showTab(2)">🏆<br><small style="color:#aaa">Total Turnamen</small><br><b id="tTour">Rp 0</b></div>
+    </div>
+    <div class="tab glass"><div class="slider" id="slider"></div><div class="tabbtn on" id="tab0" onclick="showTab(0)">Dana Masuk</div><div class="tabbtn" id="tab1" onclick="showTab(1)">Dana Keluar</div><div class="tabbtn" id="tab2" onclick="showTab(2)">Turnamen</div></div>
+    <div id="listMasuk"></div><div id="listKeluar" style="display:none"></div><div id="listTurnamen" style="display:none"></div>
+  </div>
+
+  <div id="page-anggota" class="page">
+    <h3>Anggota Tim</h3><small style="color:#aaa">Daftar Anggota Tim</small>
+    <div id="listAnggota" style="margin-top:12px"><small style="color:#aaa">Belum ada anggota.</small></div>
+  </div>
+
+  <div id="page-payment" class="page">
+    <h3>Payment</h3>
+    <div style="background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);border-radius:26px;padding:16px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.4)">
+      <img src="Qris.jpeg" style="width:100%;border-radius:18px">
+      <b style="color:#000;display:block;margin-top:12px;font-size:18px">QRIS ALL PAYMENT RSG</b>
+      <small style="color:#888">SATU QRIS UNTUK SEMUA</small>
+      <div style="color:#666;font-size:12px;margin-top:10px">Scan QRIS di atas buat bayar. Dana masuknya bakal ditambahin admin manual ke Dashboard.</div>
+    </div>
+  </div>
+
+  <div id="page-pengaturan" class="page">
+    <h3>Pengaturan</h3>
+    <div class="menuRow glass" onclick="klikEditTim()"><span style="font-size:22px">✏️</span><div style="flex:1"><b>Edit Informasi Tim</b><small>Nama tim, logo, dan deskripsi</small></div><span>›</span></div>
+    <div class="menuRow glass" onclick="pindah('notif')"><span style="font-size:22px">🔔</span><div style="flex:1"><b>Notifikasi</b><small id="notifSub">Dana masuk terbaru buat member</small></div><span id="notifBadge" style="background:#ff5252;color:#fff;font-size:11px;padding:2px 8px;border-radius:20px;display:none">0</span><span>›</span></div>
+    <div class="menuRow glass" onclick="pindah('matauang')"><span style="font-size:22px">💱</span><div style="flex:1"><b>Mata Uang</b><small>Rupiah (IDR)</small></div><span>›</span></div>
+    <div class="menuRow glass" onclick="pindah('ekspor')"><span style="font-size:22px">⬇️</span><div style="flex:1"><b>Ekspor Data Kas</b><small>Unduh laporan keuangan</small></div><span>›</span></div>
+    <div class="menuRow glass" onclick="pindah('riwayat')"><span style="font-size:22px">🕐</span><div style="flex:1"><b>Riwayat Aktivitas</b><small>Siapa login + dana terbaru</small></div><span>›</span></div>
+
+    <div id="formAdmin" class="hidden glass" style="border-radius:22px;padding:16px;margin:14px 0">
+      <b>Tambah Anggota</b>
+      <input id="namaAnggota" placeholder="Nama anggota">
+      <input id="gmailAnggota" placeholder="gmail...@com">
+      <button onclick="tambahAnggota()">+ Tambah Anggota</button>
+      <b style="display:block;margin-top:14px">Kelola Dana Tim</b>
+      <input id="namaMasuk" placeholder="Nama dana masuk"><input id="nomM" type="number" placeholder="Nominal dana masuk">
+      <button onclick="tambahMasuk()">+ Tambah Dana Masuk</button>
+      <input id="ketKeluar" placeholder="Keterangan dana keluar"><input id="nomK" type="number" placeholder="Nominal dana keluar">
+      <button class="redb" onclick="tambahKeluar()">- Tambah Dana Keluar</button>
+      <input id="namaTour" placeholder="Nama turnamen"><input id="nomT" type="number" placeholder="Biaya turnamen">
+      <button style="background:linear-gradient(180deg,#b39ddb,#7e57c2);color:#fff" onclick="tambahTurnamen()">+ Tambah Turnamen</button>
+    </div>
+
+    <small style="color:#aaa;letter-spacing:1px">KEAMANAN</small>
+    <div class="menuRow glass" onclick="pindah('privasi')" style="margin-top:10px"><span style="font-size:22px">🛡️</span><div style="flex:1"><b>Privasi & Akses Tim</b><small>Kelola izin anggota tim</small></div><span>›</span></div>
+    <div class="menuRow" onclick="logout()" style="background:linear-gradient(160deg,rgba(255,82,82,.25),rgba(255,255,255,.06));border:1px solid rgba(255,82,82,.45)"><span style="font-size:22px">🔒</span><div style="flex:1"><b style="color:#ff8a80">Keluar</b><small>Keluar dari website</small></div><span>›</span></div>
+  </div>
+
+  <div id="page-notif" class="page">
+    <h3>Notifikasi Dana Masuk</h3>
+    <small style="color:#aaa">Ini dana masuk terbaru yang udah ditambahin admin. Member bisa liat nama, tanggal, nominal di sini.</small>
+    <div id="listNotif" style="margin-top:12px"></div>
+    <button onclick="pindah('pengaturan')">Kembali</button>
+  </div>
+
+  <div id="page-matauang" class="page">
+    <h3>Mata Uang</h3>
+    <div class="menuRow glass"><span>💱</span><div style="flex:1"><b>Rupiah (IDR)</b><small>Dalam Rp</small></div><span style="color:#00e676">✓ Aktif</span></div>
+    <div class="menuRow glass"><span>💵</span><div style="flex:1"><b>Dolar (USD)</b></div></div>
+    <button onclick="pindah('pengaturan')">Kembali</button>
+  </div>
+
+  <div id="page-ekspor" class="page">
+    <h3>Ekspor Data Kas</h3>
+    <div class="glass" style="border-radius:22px;padding:16px">
+      <b>Unduh Laporan Keuangan</b><br><small style="color:#aaa">Format CSV, berisi dana masuk, keluar, dan turnamen</small>
+      <button onclick="eksporCSV()" style="margin-top:12px">⬇️ Ekspor Sekarang</button>
+    </div>
+    <button onclick="pindah('pengaturan')">Kembali</button>
+  </div>
+
+  <div id="page-riwayat" class="page">
+    <h3>Riwayat Aktivitas</h3>
+    <div id="listRiwayat"><small style="color:#aaa">Belum ada aktivitas.</small></div>
+    <button onclick="pindah('pengaturan')">Kembali</button>
+  </div>
+
+  <div id="page-privasi" class="page">
+    <h3>Privasi & Akses Tim</h3>
+    <div class="glass" style="border-radius:22px;padding:16px;line-height:1.6">
+      <b>Login Member & Admin</b><br>
+      <span style="color:#ddd">Member login pake PIN member, cuma bisa liat Dashboard, Anggota, Payment, Notifikasi, Riwayat. Member gak bisa nambah dana sendiri.</span><br><br>
+      <b>Alur Pembayaran</b><br>
+      <span style="color:#ddd">Member scan QRIS di menu Payment, bayar, lalu admin nambahin manual di Edit Informasi Tim. Dana masuknya langsung muncul sebagai notifikasi buat member: nama, tanggal, nominal.</span><br><br>
+      <b>Akses Admin</b><br>
+      <span style="color:#ddd">PIN hanya dimiliki oleh admin. Jika ingin login harap hubungi admin. Nomor di deskripsi grup.</span>
+    </div>
+    <button onclick="pindah('pengaturan')">Kembali</button>
+  </div>
+</div>
+
+<div class="nav">
+  <div class="on" id="nav-dashboard" onclick="pindah('dashboard')">🏠<br>Dashboard</div>
+  <div id="nav-anggota" onclick="pindah('anggota')">👥<br>Anggota</div>
+  <div id="nav-payment" onclick="pindah('payment')">💳<br>Payment</div>
+  <div id="nav-pengaturan" onclick="pindah('pengaturan')">⚙️<br>Pengaturan</div>
+</div>
+
+<script>
+if(!localStorage.getItem('rsgV8done')){
+  localStorage.removeItem('rsgM7');localStorage.removeItem('rsgK7');localStorage.removeItem('rsgT7');localStorage.removeItem('rsgA7');
+  localStorage.removeItem('rsgSession');localStorage.removeItem('rsgLog');
+  localStorage.setItem('rsgV8done','1');
+}
+let session=JSON.parse(localStorage.getItem('rsgSession')||'null');
+let isOwner=session && session.role==='admin';
+let masuk=JSON.parse(localStorage.getItem('rsgM7')||'[]');
+let keluar=JSON.parse(localStorage.getItem('rsgK7')||'[]');
+let turnamen=JSON.parse(localStorage.getItem('rsgT7')||'[]');
+let anggota=JSON.parse(localStorage.getItem('rsgA7')||'[]');
+let logs=JSON.parse(localStorage.getItem('rsgLog')||'[]');
+function rp(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
+function saveLog(txt){logs.unshift({txt,tgl:new Date().toLocaleString('id-ID')});logs=logs.slice(0,50);localStorage.setItem('rsgLog',JSON.stringify(logs));}
+function save(){localStorage.setItem('rsgM7',JSON.stringify(masuk));localStorage.setItem('rsgK7',JSON.stringify(keluar));localStorage.setItem('rsgT7',JSON.stringify(turnamen));localStorage.setItem('rsgA7',JSON.stringify(anggota));render();}
+function cekGate(){
+  let pin=document.getElementById('gatePin').value.trim();
+  let nama=document.getElementById('gateNama').value.trim()||'Member';
+  if(pin==='9339'){session={nama,role:'admin'};isOwner=true;}
+  else if(pin==='2026'){session={nama,role:'member'};isOwner=false;}
+  else{alert('PIN salah!');return;}
+  localStorage.setItem('rsgSession',JSON.stringify(session));
+  saveLog(`${session.role==='admin'?'Admin':'Member'} ${nama} login`);
+  document.getElementById('gate').style.display='none';
+  render();alert('Login berhasil sebagai '+session.role);
+}
+function logout(){localStorage.removeItem('rsgSession');session=null;isOwner=false;document.getElementById('gate').style.display='flex';document.getElementById('gatePin').value='';}
+function render(){
+  if(session){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('userInfo').innerText='Login sebagai '+session.nama+' ('+session.role+')';
+    document.getElementById('drawerUser').innerText=session.nama+' • '+session.role;
+  }else{
+    document.getElementById('gate').style.display='flex';
+  }
+  let tm=masuk.reduce((a,b)=>a+ +b.nominal,0),tk=keluar.reduce((a,b)=>a+ +b.nominal,0),tt=turnamen.reduce((a,b)=>a+ +b.nominal,0);
+  document.getElementById('tKas').innerText=rp(Math.max(0,tm-tk-tt));
+  document.getElementById('tKel').innerText=rp(tk);
+  document.getElementById('tTour').innerText=rp(tt);
+  document.getElementById('tBulan').innerText='+ '+rp(tm)+' bulan ini';
+  document.getElementById('listMasuk').innerHTML=masuk.map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4db6ac,#00897b)">${(x.nama||'?')[0].toUpperCase()}</div><div style="flex:1"><b>Patungan • ${x.nama}</b><br><small style="color:#aaa">${x.tgl}</small></div><b style="color:#00e676">+${rp(x.nominal)}</b></div>`).join('')||'<small>Belum ada dana masuk</small>';
+  document.getElementById('listKeluar').innerHTML=keluar.map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#ffab91,#e64a19)">↘</div><div style="flex:1"><b>${x.ket}</b><br><small style="color:#aaa">${x.tgl}</small></div><b style="color:#ff5252">-${rp(x.nominal)}</b></div>`).join('')||'<small>Belum ada dana keluar</small>';
+  document.getElementById('listTurnamen').innerHTML=turnamen.map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#b39ddb,#7e57c2)">🏆</div><div style="flex:1"><b>${x.nama}</b><br><small style="color:#aaa">${x.tgl}</small></div><b>-${rp(x.nominal)}</b></div>`).join('')||'<small>Belum ada turnamen</small>';
+  document.getElementById('listAnggota').innerHTML=anggota.length?anggota.map(a=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4db6ac,#00897b)">${a.nama[0]}</div><div style="flex:1"><b>${a.nama}</b><br><small style="color:#aaa">${a.gmail||''}</small></div></div>`).join(''):'<small style="color:#aaa">Belum ada anggota.</small>';
+  document.getElementById('listNotif').innerHTML=masuk.length?[...masuk].reverse().map(x=>`<div class="item glass"><div class="avatar" style="background:linear-gradient(180deg,#4dffb0,#00c853);color:#000">💰</div><div style="flex:1"><b>Dana Masuk • ${x.nama}</b><br><small style="color:#aaa">${x.tgl} • ${rp(x.nominal)}</small></div><b style="color:#00e676">+${rp(x.nominal)}</b></div>`).join(''):'<small style="color:#aaa">Belum ada notifikasi dana masuk. Admin belum nambahin dana.</small>';
+  let badge=document.getElementById('notifBadge');
+  if(masuk.length){badge.style.display='inline-block';badge.innerText=masuk.length;}else badge.style.display='none';
+  let riwayat=[...logs.map(l=>`${l.txt} • ${l.tgl}`),...masuk.map(x=>`Dana Masuk: ${x.nama} ${rp(x.nominal)}`),...keluar.map(x=>`Dana Keluar: ${x.ket} ${rp(x.nominal)}`),...turnamen.map(x=>`Turnamen: ${x.nama} ${rp(x.nominal)}`)];
+  document.getElementById('listRiwayat').innerHTML=riwayat.length?riwayat.map(r=>`<div class="item glass"><div style="flex:1"><b>${r}</b></div></div>`).join(''):'<small style="color:#aaa">Belum ada aktivitas.</small>';
+  document.getElementById('formAdmin').classList.toggle('hidden',!isOwner);
+}
+function toggleMenu(){
+  let d=document.getElementById('drawer');
+  d.style.display=d.style.display==='block'?'none':'block';
+}
+function pindah(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav div').forEach(n=>n.classList.remove('on'));
+  document.getElementById('page-'+page).classList.add('active');
+  let nav=document.getElementById('nav-'+page); if(nav)nav.classList.add('on');
+  if(['notif','matauang','ekspor','riwayat','privasi'].includes(page))document.getElementById('nav-pengaturan').classList.add('on');
+  if(page==='notif'){let b=document.getElementById('notifBadge');b.style.display='none';}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function klikEditTim(){if(!isOwner){alert('Cuma Admin yang bisa edit.');}else{document.getElementById('formAdmin').scrollIntoView({behavior:'smooth'});}}
+function eksporCSV(){
+  let csv='Tipe,Nama,Nominal,Tanggal\n';
+  masuk.forEach(x=>csv+=`Masuk,${x.nama},${x.nominal},${x.tgl}\n`);
+  keluar.forEach(x=>csv+=`Keluar,${x.ket},${x.nominal},${x.tgl}\n`);
+  turnamen.forEach(x=>csv+=`Turnamen,${x.nama},${x.nominal},${x.tgl}\n`);
+  let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,[STRIPPED]'+encodeURIComponent(csv);a.download='kas-rsg.csv';a.click();
+}
+function showTab(idx){
+  document.getElementById('slider').style.transform=`translateX(${idx*100}%)`;
+  [0,1,2].forEach(i=>document.getElementById('tab'+i).classList.toggle('on',i===idx));
+  document.getElementById('listMasuk').style.display=idx===0?'block':'none';
+  document.getElementById('listKeluar').style.display=idx===1?'block':'none';
+  document.getElementById('listTurnamen').style.display=idx===2?'block':'none';
+}
+function tambahAnggota(){
+  if(!isOwner)return;
+  let n=document.getElementById('namaAnggota').value.trim(); if(!n)return alert('Isi nama anggota dulu');
+  anggota.push({nama:n,gmail:document.getElementById('gmailAnggota').value});
+  document.getElementById('namaAnggota').value='';document.getElementById('gmailAnggota').value='';
+  saveLog('Tambah anggota '+n);save();
+}
+function tambahMasuk(){
+  if(!isOwner)return;
+  let n=document.getElementById('namaMasuk').value.trim(),v=document.getElementById('nomM').value;
+  if(!n||!v)return alert('Isi nama + nominal dulu');
+  masuk.push({nama:n,nominal:v,tgl:new Date().toLocaleDateString('id-ID')});
+  document.getElementById('namaMasuk').value='';document.getElementById('nomM').value='';
+  saveLog('Admin tambah dana masuk '+n+' '+rp(v));save();pindah('dashboard');showTab(0);
+}
+function tambahKeluar(){
+  if(!isOwner)return;
+  let n=document.getElementById('ketKeluar').value.trim(),v=document.getElementById('nomK').value;
+  if(!n||!v)return alert('Isi keterangan + nominal dulu');
+  keluar.push({ket:n,nominal:v,tgl:new Date().toLocaleDateString('id-ID')});
+  document.getElementById('ketKeluar').value='';document.getElementById('nomK').value='';
+  saveLog('Admin tambah dana keluar '+n);save();pindah('dashboard');showTab(1);
+}
+function tambahTurnamen(){
+  if(!isOwner)return;
+  let n=document.getElementById('namaTour').value.trim(),v=document.getElementById('nomT').value;
+  if(!n||!v)return alert('Isi nama turnamen + nominal dulu');
+  turnamen.push({nama:n,nominal:v,tgl:new Date().toLocaleDateString('id-ID')});
+  document.getElementById('namaTour').value='';document.getElementById('nomT').value='';
+  saveLog('Admin tambah turnamen '+n);save();pindah('dashboard');showTab(2);
+}
+render();
+</script>
+</body>
+</html>
