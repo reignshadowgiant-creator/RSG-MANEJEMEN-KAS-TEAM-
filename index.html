@@ -43,7 +43,6 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
 </style>
 </head>
 <body>
-
 <div id="gate">
   <div class="modal-box" style="text-align:center">
     <img src="gojo.png" style="width:100%;height:auto;display:block;border-radius:16px;margin-bottom:10px">
@@ -56,7 +55,6 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
     <small style="color:#888;display:block;margin-top:10px">Login sebagai member untuk mengecek kas tim.</small>
   </div>
 </div>
-
 <div id="drawer" style="display:none;position:fixed;top:0;right:0;width:260px;height:100%;background:rgba(28,28,44,.75);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-left:1px solid rgba(255,255,255,.18);z-index:100;padding:20px;box-shadow:-10px 0 40px rgba(0,0,0,.5)">
   <b style="font-family:'Orbitron',sans-serif;font-size:16px;letter-spacing:1px">REIGN SHADOW GIANT</b>
   <div id="drawerUser" style="color:#00e5ff;font-size:13px;margin-top:6px"></div>
@@ -69,7 +67,6 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
   <button onclick="logout()" style="margin-top:20px;background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff">Keluar</button>
   <button onclick="toggleMenu()" style="margin-top:8px;background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.2)">Tutup</button>
 </div>
-
 <div class="app">
   <div style="position:relative;border-radius:26px;overflow:hidden;margin-bottom:14px;background:linear-gradient(135deg,rgba(42,26,94,.85),rgba(14,21,38,.9));backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.18);box-shadow:0 12px 40px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.25)">
     <div style="position:absolute;top:10px;right:14px;font-size:28px;cursor:pointer;z-index:2" onclick="toggleMenu()">☰</div>
@@ -80,7 +77,6 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
       <div id="userInfo" style="font-size:12px;color:#aaa;margin-top:6px"></div>
     </div>
   </div>
-
   <div id="page-dashboard" class="page active">
     <div class="card kas" onclick="showTab(0)"><small>💰 Total Kas Tim</small><b style="font-size:34px;display:block;margin:8px 0" id="tKas">Rp 0</b><span style="background:linear-gradient(180deg,#4dffb0,#00c853);color:#000;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700" id="tBulan">+ Rp 0 bulan ini</span></div>
     <div class="row2">
@@ -90,12 +86,10 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
     <div class="tab glass"><div class="slider" id="slider"></div><div class="tabbtn on" id="tab0" onclick="showTab(0)">Dana Masuk</div><div class="tabbtn" id="tab1" onclick="showTab(1)">Dana Keluar</div><div class="tabbtn" id="tab2" onclick="showTab(2)">Turnamen</div></div>
     <div id="listMasuk"></div><div id="listKeluar" style="display:none"></div><div id="listTurnamen" style="display:none"></div>
   </div>
-
   <div id="page-anggota" class="page">
     <h3>Anggota Tim</h3><small style="color:#aaa">Daftar Anggota Tim</small>
     <div id="listAnggota" style="margin-top:12px"><small style="color:#aaa">Belum ada anggota.</small></div>
   </div>
-
   <div id="page-payment" class="page">
     <h3>Payment</h3>
     <div style="background:rgba(255,255,255,.92);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.5);border-radius:26px;padding:16px;text-align:center;box-shadow:0 16px 48px rgba(0,0,0,.4)">
@@ -105,7 +99,6 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
       <div style="color:#666;font-size:12px;margin-top:10px">Scan QRIS di atas buat bayar. Dana masuknya bakal ditambahin admin manual ke Dashboard.</div>
     </div>
   </div>
-
   <div id="page-pengaturan" class="page">
     <h3>Pengaturan</h3>
     <div class="menuRow glass" onclick="klikEditTim()"><span style="font-size:22px">✏️</span><div style="flex:1"><b>Edit Informasi Tim</b><small>Nama tim, logo, dan deskripsi</small></div><span>›</span></div>
@@ -113,7 +106,6 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
     <div class="menuRow glass" onclick="pindah('matauang')"><span style="font-size:22px">💱</span><div style="flex:1"><b>Mata Uang</b><small>Rupiah (IDR)</small></div><span>›</span></div>
     <div class="menuRow glass" onclick="pindah('ekspor')"><span style="font-size:22px">⬇️</span><div style="flex:1"><b>Ekspor Data Kas</b><small>Unduh laporan keuangan</small></div><span>›</span></div>
     <div class="menuRow glass" onclick="pindah('riwayat')"><span style="font-size:22px">🕐</span><div style="flex:1"><b>Riwayat Aktivitas</b><small>Siapa login + dana terbaru</small></div><span>›</span></div>
-
     <div id="formAdmin" class="hidden glass" style="border-radius:22px;padding:16px;margin:14px 0">
       <b>Tambah Anggota</b>
       <input id="namaAnggota" placeholder="Nama anggota">
@@ -127,26 +119,22 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
       <input id="namaTour" placeholder="Nama turnamen"><input id="nomT" type="number" placeholder="Biaya turnamen">
       <button style="background:linear-gradient(180deg,#b39ddb,#7e57c2);color:#fff" onclick="tambahTurnamen()">+ Tambah Turnamen</button>
     </div>
-
     <small style="color:#aaa;letter-spacing:1px">KEAMANAN</small>
     <div class="menuRow glass" onclick="pindah('privasi')" style="margin-top:10px"><span style="font-size:22px">🛡️</span><div style="flex:1"><b>Privasi & Akses Tim</b><small>Kelola izin anggota tim</small></div><span>›</span></div>
     <div class="menuRow" onclick="logout()" style="background:linear-gradient(160deg,rgba(255,82,82,.25),rgba(255,255,255,.06));border:1px solid rgba(255,82,82,.45)"><span style="font-size:22px">🔒</span><div style="flex:1"><b style="color:#ff8a80">Keluar</b><small>Keluar dari website</small></div><span>›</span></div>
   </div>
-
   <div id="page-notif" class="page">
     <h3>Notifikasi Dana Masuk</h3>
     <small style="color:#aaa">Ini dana masuk terbaru yang udah ditambahin admin. Member bisa liat nama, tanggal, nominal di sini.</small>
     <div id="listNotif" style="margin-top:12px"></div>
     <button onclick="pindah('pengaturan')">Kembali</button>
   </div>
-
   <div id="page-matauang" class="page">
     <h3>Mata Uang</h3>
     <div class="menuRow glass"><span>💱</span><div style="flex:1"><b>Rupiah (IDR)</b><small>Dalam Rp</small></div><span style="color:#00e676">✓ Aktif</span></div>
     <div class="menuRow glass"><span>💵</span><div style="flex:1"><b>Dolar (USD)</b></div></div>
     <button onclick="pindah('pengaturan')">Kembali</button>
   </div>
-
   <div id="page-ekspor" class="page">
     <h3>Ekspor Data Kas</h3>
     <div class="glass" style="border-radius:22px;padding:16px">
@@ -155,13 +143,11 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
     </div>
     <button onclick="pindah('pengaturan')">Kembali</button>
   </div>
-
   <div id="page-riwayat" class="page">
     <h3>Riwayat Aktivitas</h3>
     <div id="listRiwayat"><small style="color:#aaa">Belum ada aktivitas.</small></div>
     <button onclick="pindah('pengaturan')">Kembali</button>
   </div>
-
   <div id="page-privasi" class="page">
     <h3>Privasi & Akses Tim</h3>
     <div class="glass" style="border-radius:22px;padding:16px;line-height:1.6">
@@ -175,14 +161,12 @@ button.redb{background:linear-gradient(180deg,#ff8a80,#e53935);color:#fff;box-sh
     <button onclick="pindah('pengaturan')">Kembali</button>
   </div>
 </div>
-
 <div class="nav">
   <div class="on" id="nav-dashboard" onclick="pindah('dashboard')">🏠<br>Dashboard</div>
   <div id="nav-anggota" onclick="pindah('anggota')">👥<br>Anggota</div>
   <div id="nav-payment" onclick="pindah('payment')">💳<br>Payment</div>
   <div id="nav-pengaturan" onclick="pindah('pengaturan')">⚙️<br>Pengaturan</div>
 </div>
-
 <script>
 if(!localStorage.getItem('rsgV9done')){
   localStorage.removeItem('rsgM7');localStorage.removeItem('rsgK7');localStorage.removeItem('rsgT7');localStorage.removeItem('rsgA7');
@@ -254,7 +238,8 @@ function eksporCSV(){
   masuk.forEach(x=>csv+=`Masuk,${x.nama},${x.nominal},${x.tgl}\n`);
   keluar.forEach(x=>csv+=`Keluar,${x.ket},${x.nominal},${x.tgl}\n`);
   turnamen.forEach(x=>csv+=`Turnamen,${x.nama},${x.nominal},${x.tgl}\n`);
-  let a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csv);a.download='kas-rsg.csv';a.click();
+  let blob=new Blob([csv],{type:'text/csv'});
+  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='kas-rsg.csv';a.click();
 }
 function showTab(idx){
   document.getElementById('slider').style.transform=`translateX(${idx*100}%)`;
@@ -305,17 +290,16 @@ function tambahTurnamen(){
 }
 render();
 </script>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 const firebaseConfig = {
-  apiKey: "ISI_APIKEY_LO",
-  authDomain: "rsg-manejemen-kas-team.firebaseapp.com",
-  projectId: "rsg-manejemen-kas-team",
-  storageBucket: "rsg-manejemen-kas-team.firebasestorage.app",
-  messagingSenderId: "ISI_SENDER_ID_LO",
-  appId: "ISI_APP_ID_LO"
+  apiKey: "AIzaSyB0gm81jwRZRI1nzfjBUP7GOuhHDUMBWiA",
+  authDomain: "manajemen-dana-rsg.firebaseapp.com",
+  projectId: "manajemen-dana-rsg",
+  storageBucket: "manajemen-dana-rsg.firebasestorage.app",
+  messagingSenderId: "135167129641",
+  appId: "1:135167129641:web:a4224e729e6ef59ae78438"
 };
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
@@ -343,4 +327,4 @@ db.collection('kas').doc('main').onSnapshot(doc=>{
 });
 </script>
 </body>
-      </html>
+                                                                                                                                                                                      </html>
